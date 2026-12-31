@@ -50,7 +50,7 @@ const FRAMEN=['','Iron band','Bronze crest','Flame crest','Horned skulls','First
  spentLine=(d,w)=>{const t=what(d),L=chestIn(d);return[`${w} spent ${num(Math.abs(d.n))} ${stone}${t?' on '+E(t):''}`,(L.length?`Got ${E(L.map(i=>thing('gear',i)).join(', '))}. `:'')+`${num(d.left)} left`,L.length?`<details class="sus"><summary class="btn q s">View the item${L.length>1?'s':''}</summary>${L.map(i=>piece(i,'','new','')).join('')}</details>`:'']};
 // one line of the activity log
 const ACT={ban:'was banned',unban:'was unbanned',unlock:'had a hero unlocked'};
-function line(e){const d=e.d||{},w=nm(e.who),h=d.name?`<b>${E(d.name)}</b>`:'A hero',it=()=>E(thing(d.kind,d.item,d.n));
+function line(e){const d=e.d||{},w=!e.who&&d.price?'<b>A bot seller</b>':nm(e.who),h=d.name?`<b>${E(d.name)}</b>`:'A hero',it=()=>E(thing(d.kind,d.item,d.n));
  const T={join:()=>[`${w} ${d.guest?'started as a guest':'made an account'}`],hero:()=>[`${w} made a new hero`,`${E(d.name)}, ${CLS[d.cls]||''}`],erase:()=>[`${w} deleted a hero`,`${E(d.name)}, level ${num(d.level)} ${CLS[d.cls]||''}`],play:()=>[`${w} opened the game`,`With ${E(d.name)}`],level:()=>[`${w} reached level ${num(d.to)}`],floor:()=>[`${w} reached floor ${num(d.to)}`],
   rank:()=>[`${w} claimed season rewards as ${(RANK[d.to]||[,''])[1]}`,`${num(d.gold)} gold${d.bs?`, ${num(d.bs)} ${stone}`:''}${d.c1?`, ${d.c1} Common chest${d.c1==1?'':'s'}`:''}${d.c2?`, ${d.c2} Golden chest${d.c2==1?'':'s'}`:''}`],
   stones:()=>d.n>0?[`${w} got ${num(d.n)} ${stone}`,`${num(d.left)} left`]:spentLine(d,w),code:()=>[`${w} used code ${E(d.code)}`,`Got ${E(listed(pays(d)))}`],lock:()=>[`${w} had a hero locked`,E(d.why)],unlock:()=>[`${w}’s hero was unlocked`],
